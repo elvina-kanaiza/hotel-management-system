@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}- Billing{% endblock %}
+{% block page_title %}Billing & Payments{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h3>Payment Records ({{ payments|length }})</h3>
+  <a href="{{ url_for('new_payment') }}" class="btn btn-primary">+ Record Payment</a>
+</div>
+
+<div class="card">
+  {% if payments %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Guest</th><th>Room</th><th>Amount (KES)</th><th>Method</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        {% for p in payments %}
+        <tr>
+          <td style="color:var(--muted)">{{ p.payment_id }}</td>
+          <td><strong>{{ p.guest }}</strong></td>
+          <td>{{ p.room_number }}</td>
+          <td style="font-weight:500;color:var(--success)">{{ "{:,.0f}".format(p.amount) }}</td>
+          <td><span class="status confirmed">{{ p.payment_method }}</span></td>
+          <td style="color:var(--muted);font-size:0.8rem">{{ p.payment_date[:10] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="color:var(--muted);text-align:center;padding:32px">No payments recorded yet.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}- Register Guest{% endblock %}
+{% block page_title %}Register Guest{% endblock %}
+{% block content %}
+
+<div style="max-width:640px">
+  <div class="card">
+    <div class="card-title">New Guest Profile</div>
+    <form method="POST">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input name="first_name" required placeholder="e.g. Jane">
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input name="last_name" required placeholder="e.g. Wanjiku">
+        </div>
+        <div class="form-group">
+          <label>National ID *</label>
+          <input name="national_id" required placeholder="e.g. 34567890">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input name="phone" placeholder="e.g. 0712345678">
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Email</label>
+          <input name="email" type="email" placeholder="e.g. jane@email.com">
+        </div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:10px">
+        <button type="submit" class="btn btn-primary">Register Guest</button>
+        <a href="{{ url_for('guests') }}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

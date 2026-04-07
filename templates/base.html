@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olliad HMS {% block title %}{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #b8973a;
+  --gold-light: #d4af5a;
+  --dark: #0f0e0c;
+  --dark2: #1a1814;
+  --dark3: #242118;
+  --cream: #f5f0e8;
+  --cream2: #ede6d6;
+  --text: #2c2a24;
+  --muted: #7a7060;
+  --success: #4a7c59;
+  --error: #8b3a3a;
+  --sidebar: 240px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--text); display:flex; min-height:100vh; }
+
+
+.sidebar {
+  width:var(--sidebar); background:var(--dark); position:fixed; top:0; left:0;
+  height:100vh; display:flex; flex-direction:column; z-index:100;
+  border-right:1px solid #2a2620;
+}
+.sidebar-brand {
+  padding:28px 24px 20px;
+  border-bottom:1px solid #2a2620;
+}
+.sidebar-brand h1 {
+  font-family:'Cormorant Garamond',serif; color:var(--gold);
+  font-size:1.6rem; font-weight:700; letter-spacing:2px;
+}
+.sidebar-brand p { color:var(--muted); font-size:0.7rem; letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+.sidebar-nav { padding:20px 0; flex:1; }
+.nav-section { padding:8px 24px 4px; color:#3a3630; font-size:0.65rem; text-transform:uppercase; letter-spacing:1.5px; }
+.sidebar-nav a {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 24px; color:#9a9080; text-decoration:none;
+  font-size:0.85rem; font-weight:400; transition:all 0.2s;
+  border-left:2px solid transparent;
+}
+.sidebar-nav a:hover, .sidebar-nav a.active {
+  color:var(--gold-light); background:rgba(184,151,58,0.06);
+  border-left-color:var(--gold);
+}
+.sidebar-nav a .icon { font-size:1rem; width:18px; text-align:center; }
+.sidebar-footer { padding:16px 24px; border-top:1px solid #2a2620; color:#3a3630; font-size:0.72rem; }
+
+
+.main { margin-left:var(--sidebar); flex:1; display:flex; flex-direction:column; min-height:100vh; }
+.topbar {
+  background:var(--cream); border-bottom:1px solid var(--cream2);
+  padding:16px 32px; display:flex; justify-content:space-between; align-items:center;
+  position:sticky; top:0; z-index:50;
+}
+.topbar h2 { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:600; color:var(--text); }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.badge { background:var(--gold); color:white; padding:2px 10px; border-radius:20px; font-size:0.72rem; font-weight:500; }
+.content { padding:32px; flex:1; }
+
+
+.card {
+  background:white; border:1px solid var(--cream2); border-radius:8px;
+  padding:24px; box-shadow:0 1px 4px rgba(0,0,0,0.04);
+}
+.card-title {
+  font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600;
+  color:var(--text); margin-bottom:16px; padding-bottom:12px;
+  border-bottom:1px solid var(--cream2);
+}
+
+
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; margin-bottom:28px; }
+.stat-card {
+  background:white; border:1px solid var(--cream2); border-radius:8px;
+  padding:20px; position:relative; overflow:hidden;
+}
+.stat-card::before {
+  content:''; position:absolute; top:0; left:0; width:3px; height:100%;
+  background:var(--gold);
+}
+.stat-label { font-size:0.72rem; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:8px; }
+.stat-value { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:700; color:var(--text); line-height:1; }
+.stat-sub { font-size:0.75rem; color:var(--muted); margin-top:4px; }
+
+
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+thead tr { border-bottom:2px solid var(--cream2); }
+th { padding:10px 14px; text-align:left; font-size:0.7rem; text-transform:uppercase; letter-spacing:1px; color:var(--muted); font-weight:500; }
+td { padding:12px 14px; border-bottom:1px solid var(--cream2); color:var(--text); }
+tbody tr:hover { background:var(--cream); }
+tbody tr:last-child td { border-bottom:none; }
+
+
+.status { padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:500; text-transform:capitalize; }
+.status.available, .status.confirmed { background:#e8f3ec; color:var(--success); }
+.status.occupied, .status.checked_out { background:#fef3e2; color:#8a5a1a; }
+.status.maintenance { background:#f0e8e8; color:var(--error); }
+.status.cancelled { background:#f0f0f0; color:var(--muted); }
+
+
+.form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+.form-group { display:flex; flex-direction:column; gap:6px; }
+.form-group label { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.8px; color:var(--muted); font-weight:500; }
+.form-group input, .form-group select, .form-group textarea {
+  padding:10px 14px; border:1px solid var(--cream2); border-radius:6px;
+  font-family:'DM Sans',sans-serif; font-size:0.88rem; background:white;
+  color:var(--text); transition:border-color 0.2s; outline:none;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color:var(--gold); box-shadow:0 0 0 3px rgba(184,151,58,0.1);
+}
+
+
+.btn {
+  padding:10px 20px; border:none; border-radius:6px; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:500;
+  text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+  transition:all 0.2s;
+}
+.btn-primary { background:var(--gold); color:white; }
+.btn-primary:hover { background:var(--gold-light); }
+.btn-secondary { background:var(--cream2); color:var(--text); }
+.btn-secondary:hover { background:#ddd6c6; }
+.btn-sm { padding:6px 12px; font-size:0.78rem; }
+.btn-danger { background:#f0e8e8; color:var(--error); }
+.btn-danger:hover { background:#e8d8d8; }
+
+
+.alert { padding:12px 16px; border-radius:6px; font-size:0.85rem; margin-bottom:20px; display:flex; align-items:center; gap:8px; }
+.alert-success { background:#e8f3ec; color:var(--success); border:1px solid #c8e8d0; }
+.alert-error { background:#f0e8e8; color:var(--error); border:1px solid #e8c8c8; }
+
+
+.page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+.page-header h3 { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; }
+
+.room-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
+.room-tile {
+  background:white; border:1px solid var(--cream2); border-radius:8px;
+  padding:14px; text-align:center; transition:all 0.2s;
+}
+.room-tile:hover { border-color:var(--gold); box-shadow:0 2px 8px rgba(184,151,58,0.1); }
+.room-tile.occupied { background:#fffbf0; border-color:#e8d0a0; }
+.room-tile.maintenance { background:#fff5f5; border-color:#e8c0c0; }
+.room-num { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:700; color:var(--text); }
+.room-type { font-size:0.68rem; color:var(--muted); margin:2px 0; text-transform:uppercase; letter-spacing:0.5px; }
+.room-price { font-size:0.78rem; color:var(--gold); font-weight:500; }
+
+.filter-bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:20px; }
+.filter-bar select, .filter-bar input { padding:8px 12px; border:1px solid var(--cream2); border-radius:6px; font-size:0.84rem; background:white; outline:none; }
+.filter-bar select:focus { border-color:var(--gold); }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h1>OLLIAD</h1>
+    <p>Hotel Management System</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint=='dashboard' }}">
+      <span class="icon">⬛</span> Dashboard
+    </a>
+    <div class="nav-section">Operations</div>
+    <a href="{{ url_for('guests') }}" class="{{ 'active' if 'guest' in request.endpoint }}">
+      <span class="icon">👤</span> Guests
+    </a>
+    <a href="{{ url_for('rooms') }}" class="{{ 'active' if 'room' in request.endpoint }}">
+      <span class="icon">🛏️</span> Rooms
+    </a>
+    <a href="{{ url_for('reservations') }}" class="{{ 'active' if 'reservation' in request.endpoint }}">
+      <span class="icon">📋</span> Reservations
+    </a>
+    <a href="{{ url_for('billing') }}" class="{{ 'active' if 'billing' in request.endpoint or 'payment' in request.endpoint }}">
+      <span class="icon">💳</span> Billing
+    </a>
+  </nav>
+  <div class="sidebar-footer">Olliad Hotel · Kajiado County<br>Where luxury meets simplicity</div>
+</aside>
+  
+<div class="main">
+  <div class="topbar">
+    <h2>{% block page_title %}{% endblock %}</h2>
+    <div class="topbar-right">
+      <span style="font-size:0.8rem;color:var(--muted)">{{ now }}</span>
+      <span class="badge">{{ current_user.role | capitalize }}</span>
+      <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm">Sign out</a>
+    </div>
+  </div>
+  <div class="content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }}">
+          {{ '✓' if cat=='success' else '⚠' }} {{ msg }}
+        </div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</div>
+</body>
+</html>

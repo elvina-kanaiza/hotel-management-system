@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}- Rooms{% endblock %}
+{% block page_title %}Room Inventory{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h3>All Rooms ({{ rooms|length }})</h3>
+</div>
+
+<form method="GET" class="filter-bar">
+  <select name="floor">
+    <option value="">All Floors</option>
+    {% for f in range(1,11) %}
+    <option value="{{ f }}" {{ 'selected' if floor_filter==f|string }}>Floor {{ f }}</option>
+    {% endfor %}
+  </select>
+  <select name="type">
+    <option value="">All Types</option>
+    <option value="Standard" {{ 'selected' if type_filter=='Standard' }}>Standard</option>
+    <option value="Deluxe Suite" {{ 'selected' if type_filter=='Deluxe Suite' }}>Deluxe Suite</option>
+  </select>
+  <select name="status">
+    <option value="">All Status</option>
+    <option value="available" {{ 'selected' if status_filter=='available' }}>Available</option>
+    <option value="occupied" {{ 'selected' if status_filter=='occupied' }}>Occupied</option>
+    <option value="maintenance" {{ 'selected' if status_filter=='maintenance' }}>Maintenance</option>
+  </select>
+  <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
+  <a href="{{ url_for('rooms') }}" class="btn btn-secondary btn-sm">Reset</a>
+</form>
+
+<div class="room-grid">
+  {% for r in rooms %}
+  <div class="room-tile {{ r.status }}">
+    <div class="room-num">{{ r.room_number }}</div>
+    <div class="room-type">{{ r.room_type }}</div>
+    <div class="room-price">KES {{ "{:,.0f}".format(r.price) }}</div>
+    <div style="margin-top:6px">
+      <span class="status {{ r.status }}" style="font-size:0.65rem">{{ r.status }}</span>
+    </div>
+    <form method="POST" action="{{ url_for('update_room_status', room_id=r.room_id) }}" style="margin-top:8px">
+      <select name="status" style="font-size:0.7rem;padding:3px 6px;border:1px solid #ddd;border-radius:4px;width:100%" onchange="this.form.submit()">
+        <option value="available" {{ 'selected' if r.status=='available' }}>Available</option>
+        <option value="occupied" {{ 'selected' if r.status=='occupied' }}>Occupied</option>
+        <option value="maintenance" {{ 'selected' if r.status=='maintenance' }}>Maintenance</option>
+      </select>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

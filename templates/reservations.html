@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}- Reservations{% endblock %}
+{% block page_title %}Reservations{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h3>All Reservations ({{ reservations|length }})</h3>
+  <a href="{{ url_for('new_reservation') }}" class="btn btn-primary">+ New Reservation</a>
+</div>
+
+<div class="card">
+  {% if reservations %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Guest</th><th>Room</th><th>Type</th><th>Check-In</th><th>Check-Out</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for r in reservations %}
+        <tr>
+          <td style="color:var(--muted)">{{ r.reserve_id }}</td>
+          <td><strong>{{ r.guest }}</strong></td>
+          <td>{{ r.room_number }}</td>
+          <td style="font-size:0.8rem;color:var(--muted)">{{ r.room_type }}</td>
+          <td>{{ r.check_in }}</td>
+          <td>{{ r.check_out }}</td>
+          <td><span class="status {{ r.status }}">{{ r.status.replace('_',' ') }}</span></td>
+          <td>
+            {% if r.status == 'confirmed' %}
+            <form method="POST" action="{{ url_for('checkout', res_id=r.reserve_id) }}" style="display:inline">
+              <button class="btn btn-sm btn-secondary">Check Out</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="color:var(--muted);text-align:center;padding:32px">No reservations yet.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

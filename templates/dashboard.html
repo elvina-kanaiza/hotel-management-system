@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}- Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total Rooms</div>
+    <div class="stat-value">{{ total_rooms }}</div>
+    <div class="stat-sub">10 floors</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Available</div>
+    <div class="stat-value">{{ available }}</div>
+    <div class="stat-sub">ready for check-in</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Occupied</div>
+    <div class="stat-value">{{ occupied }}</div>
+    <div class="stat-sub">currently in use</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Guests</div>
+    <div class="stat-value">{{ total_guests }}</div>
+    <div class="stat-sub">registered profiles</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Reservations</div>
+    <div class="stat-value">{{ total_reservations }}</div>
+    <div class="stat-sub">all time</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total Revenue</div>
+    <div class="stat-value" style="font-size:1.5rem">KES {{ "{:,.0f}".format(revenue) }}</div>
+    <div class="stat-sub">payments received</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Recent Reservations</div>
+  {% if recent_res %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Guest</th><th>Room</th><th>Check-In</th><th>Check-Out</th><th>Status</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in recent_res %}
+        <tr>
+          <td style="color:var(--muted)">{{ r.reserve_id }}</td>
+          <td><strong>{{ r.guest }}</strong></td>
+          <td>{{ r.room_number }}</td>
+          <td>{{ r.check_in }}</td>
+          <td>{{ r.check_out }}</td>
+          <td><span class="status {{ r.status }}">{{ r.status.replace('_',' ') }}</span></td>
+          <td>
+            {% if r.status == 'confirmed' %}
+            <form method="POST" action="{{ url_for('checkout', res_id=r.reserve_id) }}" style="display:inline">
+              <button class="btn btn-sm btn-secondary" type="submit">Check Out</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="color:var(--muted);font-size:0.85rem;text-align:center;padding:24px 0">No reservations yet. <a href="{{ url_for('new_reservation') }}" style="color:var(--gold)">Create one →</a></p>
+  {% endif %}
+</div>
+
+{% endblock %}
